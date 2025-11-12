@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice And Work</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <main>
+        <section>
+            <h1 class="text-center">Assignment: Three Button Background Color Switcher</h1>
+            <br>
+
+            <p class="text-center">I have been assigned to create a simple web page containing three buttons. Each button, 
+                when clicked, will change the page’s background to a different color. 
+                The page should be functional, accessible, 
+                and demonstrate clean HTML, CSS, 
+                and JavaScript practices.</p>
+            <br><br>
+
+            <div class="text-center">
+                <button id="redBtn" class="px-6 py-3 rounded-2xl font-semibold text-white bg-red-500 hover:bg-red-600 shadow-lg hover:shadow-red-300 transition-all">
+                    Red
+                </button>
+                <button id="greenBtn" class="px-6 py-3 rounded-2xl font-semibold text-white bg-green-500 hover:bg-green-600 shadow-lg hover:shadow-green-300 transition-all">
+                    Green
+                </button>
+                <button id="blueBtn" class="px-6 py-3 rounded-2xl font-semibold text-white bg-blue-500 hover:bg-blue-600 shadow-lg hover:shadow-blue-300 transition-all">
+                    Blue
+                </button>
+            </div>
+
+            <br><br>
+            <!-- 👇 Input field added for input event practice -->
+            <div class="text-center">
+                <input id="nameInput" type="text" placeholder="Type your name..." class="border-2 border-gray-300 p-2 rounded-lg" />
+            </div>
+        </section>
+    </main>
+
+    <script>
+        
+        document.querySelector('#redBtn').addEventListener('click', () => {
+            document.querySelector('body').style.backgroundColor = 'red';
+            document.querySelector('h1').style.color = 'black';
+            document.querySelector('p').style.color = 'black';
+        });
+
+        document.querySelector('#greenBtn').addEventListener('click', () => {
+            document.querySelector('body').style.backgroundColor = 'green';
+            document.querySelector('h1').style.color = 'yellow';
+            document.querySelector('p').style.color = 'yellow';
+        });
+
+        document.querySelector('#blueBtn').addEventListener('click', () => {
+            document.querySelector('body').style.backgroundColor = 'blue';
+            document.querySelector('h1').style.color = 'white';
+            document.querySelector('p').style.color = 'white';
+        });
+
+     
+        document.addEventListener('keydown', (event) => {
+            console.log('Key pressed:', event.key);
+            document.querySelector('h1').innerText = `You pressed: ${event.key}`;
+        });
+
+        
+        let inputField = document.getElementById('nameInput');
+        inputField.addEventListener('input', (e) => {
+            document.querySelector('p').innerText = `You typed: ${e.target.value}`;
+        });
+
+       
+        let heading = document.querySelector('h1');
+        heading.addEventListener('mouseover', () => {
+            heading.style.color = 'orange';
+            heading.innerText = ' Mouse is over me!';
+        });
+
+        heading.addEventListener('mouseout', () => {
+            heading.style.color = '';
+            heading.innerText = 'Assignment: Three Button Background Color Switcher';
+        });
+    </script>
+</body>
+</html>
